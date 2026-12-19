@@ -505,12 +505,12 @@ html[lang="en"] .core-en { display: none; }
 }
 #hero:not([data-rotation-ready]) :is(#title-em,#hero-gloss) {
   position:relative;
-  animation:fallbackQuestion 6s steps(1,end) infinite;
+  animation:fallbackQuestion 10s steps(1,end) infinite;
 }
 #hero:not([data-rotation-ready]) :is(#title-em,#hero-gloss)::after {
   position:absolute; left:0; top:0; white-space:nowrap;
   visibility:hidden;
-  animation:fallbackQuestion 6s steps(1,end) -3s infinite;
+  animation:fallbackQuestion 10s steps(1,end) -5s infinite;
 }
 #hero:not([data-rotation-ready]) #title-em::after {content:"生活吗？"}
 #hero:not([data-rotation-ready]) #hero-gloss::after {content:"Are you happy with your life?"}
@@ -1748,7 +1748,7 @@ window.matchMedia('(max-width: 930px)').addEventListener('change', () => setMenu
 const hero = $('hero');
 const questionToggle = $('question-toggle');
 const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-const questionInterval = 3000;
+const questionInterval = 5000;
 const fadeOutTime = 280;
 let paused = false;
 let changeTimer, fadeTimer;

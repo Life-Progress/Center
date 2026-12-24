@@ -478,6 +478,22 @@ html[lang="en"] .core-en { display: none; }
 .journal-page > .journal-intro { max-width: 42em; margin-top: 12px; }
 .journal-page .journal-form { margin-top: 24px; }
 .journal-page .journal-question { margin: 0 0 12px; text-wrap: pretty; }
+.journal-privacy { margin: 8px 0 0; font-size: 13px; color: #5d695b; }
+.journal-modes { display:flex; flex-wrap:wrap; gap:6px; margin: 14px 0 17px; }
+.journal-modes button, .drawing-tools button { border:1px solid #b7bfac; border-radius:4px; padding:9px 13px; background:transparent; color: #415346; cursor:pointer; font-size:14px; }
+.journal-modes button[aria-pressed="true"], .drawing-tools button[aria-pressed="true"] { background:#304b3a; color:#fffdf4; border-color:#304b3a; }
+.drawing-tools button:disabled { opacity:.45; cursor:default; }
+#journal-drawing { margin: 0 0 18px; }
+#note:not([hidden]) + #journal-drawing:not([hidden]) { margin-top:22px; }
+.drawing-toolbar { display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px; margin-bottom:10px; }
+.journal-form .drawing-setting { display:flex; align-items:center; gap:8px; margin:0; font-weight:400; }
+.drawing-setting input[type="color"] { width:39px; height:36px; padding:3px; border:1px solid #b7bfac; border-radius:4px; background:transparent; cursor:pointer; }
+.drawing-setting input[type="range"] { width:86px; accent-color:#304b3a; }
+.drawing-tools { display:flex; flex-wrap:wrap; gap:5px; }
+.drawing-tools button { padding:8px 11px; }
+#drawing-paper { display:block; width:100%; height:auto; aspect-ratio:5/3; background:#fffef8; border:1px solid #c4ccba; touch-action:none; cursor:crosshair; }
+@media(max-width:480px){ .journal-modes button {flex:1;padding:9px 5px;} .drawing-tools button{min-height:42px;} }
+
 #prompt-picker { margin-top: 18px; font-size: 14px; }
 #prompt-picker > summary { width: fit-content; min-height: 40px; color: var(--green); font-weight: 600; }
 #prompt-picker > summary .plus { margin-left: 6px; }
@@ -1043,11 +1059,29 @@ html:lang(en) .hero[data-slide="ridge"] .hero-title {font-size:clamp(48px,6.15vw
 <section aria-labelledby="journal-title" class="journal" id="resources">
 <div class="section wrap journal-page">
 <p class="eyebrow" data-en="Life Progress Journal" data-hant="生命進程手札">生命进程手札</p>
-<h2 data-en="Write down a moment you still remember." data-hant="寫下一個你還記得的片刻。" id="journal-title">写下一个你还记得的片刻。</h2>
-<p class="journal-intro" data-en="Your writing stays on this page. You can download a copy before you leave." data-hant="文字僅保留在目前頁面，離開前可以下載保存。">文字仅保留在当前页面，离开前可以下载保存。</p>
+<h2 data-en="Capture a moment you still remember." data-hant="記下一個你還記得的片刻。" id="journal-title">记下一个你还记得的片刻。</h2>
+<p class="journal-intro" data-en="Use words, colours or simple lines to capture what you feel and think." data-hant="用文字、色彩或簡單的線條，留下此刻的感受與思緒。">用文字、色彩或简单的线条，留下此刻的感受与思绪。</p>
+<p class="journal-privacy" data-en="Your creations stay on this page. Download a copy before you leave." data-hant="創作內容僅保留在目前頁面，離開前可以下載保存。">创作内容仅保留在当前页面，离开前可以下载保存。</p>
 <form aria-labelledby="journal-title" class="journal-form" id="journal-form" tabindex="-1">
 <label class="journal-question" for="note" id="journal-question">这星期，哪一刻让我觉得“我想这样生活”？</label>
+<div class="journal-modes" role="group" aria-label="创作方式" data-label-hant="創作方式" data-label-en="Creative mode">
+<button type="button" data-journal-mode="write" aria-pressed="true" data-en="Write" data-hant="寫下想法">写下想法</button>
+<button type="button" data-journal-mode="draw" aria-pressed="false" data-en="Doodle" data-hant="隨手塗鴉">随手涂鸦</button>
+<button type="button" data-journal-mode="both" aria-pressed="false" data-en="Write &amp; draw" data-hant="圖文並用">图文并用</button>
+</div>
 <textarea data-placeholder-en="One moment today made me realize…" data-placeholder-hant="今天有一件事，讓我發現……" id="note" placeholder="今天有一件事，让我发现……" rows="4"></textarea>
+<div id="journal-drawing" hidden>
+<div class="drawing-toolbar">
+<label class="drawing-setting"><span data-en="Colour" data-hant="顏色">颜色</span><input id="drawing-color" type="color" value="#285344" aria-label="画笔颜色" data-label-hant="畫筆顏色" data-label-en="Brush colour"></label>
+<label class="drawing-setting"><span data-en="Size" data-hant="粗細">粗细</span><input id="drawing-size" type="range" min="2" max="30" value="6" aria-label="画笔粗细" data-label-hant="畫筆粗細" data-label-en="Brush size"></label>
+<div class="drawing-tools" role="group" aria-label="画笔工具" data-label-hant="畫筆工具" data-label-en="Drawing tools">
+<button id="drawing-pen" type="button" aria-pressed="true" data-en="Pen" data-hant="畫筆">画笔</button>
+<button id="drawing-eraser" type="button" aria-pressed="false" data-en="Eraser" data-hant="橡皮擦">橡皮擦</button>
+<button id="drawing-undo" type="button" disabled data-en="Undo" data-hant="復原">撤销</button>
+<button id="drawing-clear" type="button" disabled data-en="Clear" data-hant="清除">清除</button>
+</div></div>
+<canvas id="drawing-paper" width="1200" height="720" aria-label="自由涂鸦画布" data-label-hant="自由塗鴉畫布" data-label-en="Free drawing canvas"></canvas>
+</div>
 <details id="prompt-picker">
 <summary><span data-en="Choose another question" data-hant="換一道題">换一道题</span><i aria-hidden="true" class="plus"></i></summary>
 <details class="journal-topic" name="journal-topics"><summary><span data-en="Five core questions" data-hant="五個核心提問">五个核心提问</span><i aria-hidden="true" class="plus"></i></summary><div class="topic-choices"><button aria-pressed="false" data-en="What am I living for?" data-hant="我正在為什麼而活？" data-journal-question="core-for" data-pick-prompt="core-for" type="button">我正在为什么而活？</button>
@@ -2072,15 +2106,94 @@ tabs.forEach((tab, index) => {
   });
 });
 
+const paper = $('drawing-paper');
+const ink = paper.getContext('2d');
+const drawingDrafts = new Map();
+let mode = 'write', erasing = false, activeStroke = null, activePointer = null;
+let actions = [];
+function imageHasDrawing() {
+  return ink.getImageData(0,0,paper.width,paper.height).data.some((v,i)=>i%4===3 && v>0);
+}
+function paintStroke(stroke) {
+  ink.save();
+  ink.globalCompositeOperation = stroke.erase ? 'destination-out' : 'source-over';
+  ink.strokeStyle = stroke.color;
+  ink.fillStyle = stroke.color;
+  ink.lineWidth = stroke.size;
+  ink.lineCap = 'round';
+  ink.lineJoin = 'round';
+  const pts = stroke.points;
+  if (pts.length === 1) {
+    ink.beginPath(); ink.arc(pts[0][0],pts[0][1],stroke.size/2,0,2*Math.PI); ink.fill();
+  } else {
+    ink.beginPath(); ink.moveTo(...pts[0]); pts.slice(1).forEach(pt=>ink.lineTo(...pt)); ink.stroke();
+  }
+  ink.restore();
+}
+function redrawPaper() {
+  ink.clearRect(0,0,paper.width,paper.height);
+  actions.forEach(action => {
+    if(action.clear) ink.clearRect(0,0,paper.width,paper.height);
+    else paintStroke(action);
+  });
+  if(activeStroke) paintStroke(activeStroke);
+  $('drawing-undo').disabled = !actions.length;
+  $('drawing-clear').disabled = !actions.length;
+}
+function finishStroke() {
+  if(activeStroke) actions.push(activeStroke);
+  activeStroke = null; activePointer = null;
+  redrawPaper();
+}
+function setJournalMode(next) {
+  finishStroke();
+  mode = next;
+  journalNote.hidden = next === 'draw';
+  $('journal-drawing').hidden = next === 'write';
+  document.querySelectorAll('[data-journal-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.journalMode===next)));
+  noteState = ''; updateNoteStatus();
+}
+document.querySelectorAll('[data-journal-mode]').forEach(b=>b.addEventListener('click',()=>setJournalMode(b.dataset.journalMode)));
+function setEraser(value) {
+  erasing=value;
+  $('drawing-pen').setAttribute('aria-pressed',String(!value));
+  $('drawing-eraser').setAttribute('aria-pressed',String(value));
+}
+$('drawing-pen').addEventListener('click',()=>setEraser(false));
+$('drawing-eraser').addEventListener('click',()=>setEraser(true));
+$('drawing-color').addEventListener('input',()=>setEraser(false));
+function point(e) {
+  const r=paper.getBoundingClientRect();
+  return [(e.clientX-r.left)*paper.width/r.width,(e.clientY-r.top)*paper.height/r.height];
+}
+paper.addEventListener('pointerdown',e=>{
+  if(activeStroke || (e.pointerType==='mouse' && e.button!==0)) return;
+  e.preventDefault(); paper.setPointerCapture(e.pointerId); activePointer=e.pointerId;
+  activeStroke={color:$('drawing-color').value,size:Number($('drawing-size').value)*(erasing?2:1),erase:erasing,points:[point(e)]};
+  redrawPaper(); noteState=''; updateNoteStatus();
+});
+paper.addEventListener('pointermove',e=>{
+  if(!activeStroke || e.pointerId!==activePointer) return;
+  activeStroke.points.push(point(e)); redrawPaper();
+});
+['pointerup','pointercancel','lostpointercapture'].forEach(name=>paper.addEventListener(name,e=>{
+  if(e.pointerId===activePointer) finishStroke();
+}));
+$('drawing-undo').addEventListener('click',()=>{finishStroke();actions.pop();redrawPaper();noteState='';updateNoteStatus();});
+$('drawing-clear').addEventListener('click',()=>{finishStroke();actions.push({clear:true});redrawPaper();noteState='';updateNoteStatus();});
 function updateNoteStatus() {
   const messages = {
-    empty: ["请先写下一个片刻。", "請先寫下一個片刻。", "Write a reflection first."],
-    ready: ["文本文件已生成。", "文字檔已建立。", "Your text file is ready."]
+    empty: ["请先写下或画下一个片刻。", "請先寫下或畫下一個片刻。", "Write or draw a reflection first."],
+    ready: ["文本文件已生成。", "文字檔已建立。", "Your text file is ready."],
+    image: ["图片已生成。", "圖片已建立。", "Your image is ready."],
+    error: ["暂时无法生成图片，请重试。", "暫時無法建立圖片，請重試。", "Could not create the image. Please try again."]
   };
   $('note-status').textContent = noteState ? localized(messages[noteState]) : '';
 }
 function changePrompt(next) {
+  finishStroke();
   drafts.set(promptId, journalNote.value);
+  drawingDrafts.set(promptId,actions);
   promptId = next;
   promptPicker.open = false;
   $('back-to-opening').hidden = next === 'opening';
@@ -2089,6 +2202,8 @@ function changePrompt(next) {
     button.setAttribute('aria-pressed', String(button.dataset.pickPrompt === next));
   });
   journalNote.value = drafts.get(next) || '';
+  actions = drawingDrafts.get(next) || [];
+  redrawPaper();
   $('journal-question').textContent = localized(prompts[next]);
   noteState = '';
   updateNoteStatus();
@@ -2097,7 +2212,7 @@ promptPicker.addEventListener('click', (event) => {
   const button = event.target.closest('button[data-pick-prompt]');
   if (!button) return;
   changePrompt(button.dataset.pickPrompt);
-  journalNote.focus();
+  if(mode==='draw') $('drawing-color').focus(); else journalNote.focus();
 });
 document.querySelectorAll('[data-write-prompt]').forEach((link) => {
   link.addEventListener('click', (event) => {
@@ -2107,26 +2222,63 @@ document.querySelectorAll('[data-write-prompt]').forEach((link) => {
   });
 });
 journalNote.addEventListener('input', () => { noteState = ''; updateNoteStatus(); });
+function downloadFile(blob,name){
+  const url=URL.createObjectURL(blob);
+  const link=document.createElement('a');link.href=url;link.download=name;
+  document.body.append(link);link.click();link.remove();
+  window.setTimeout(()=>URL.revokeObjectURL(url),2000);
+}
+function wrapCanvasText(ctx,value,maxWidth){
+  const output=[];
+  for(const paragraph of value.split('\n')){
+    let line='';
+    for(const char of paragraph){
+      if(line && ctx.measureText(line+char).width>maxWidth){output.push(line);line='';}
+      line+=char;
+    }
+    output.push(line);
+  }
+  return output;
+}
 $('journal-form').addEventListener('submit', (event) => {
   event.preventDefault();
-  if (!journalNote.value.trim()) {
-    noteState = 'empty';
-    updateNoteStatus();
-    journalNote.focus();
+  finishStroke();
+  const written=journalNote.value.trim(), drawn=imageHasDrawing();
+  if (!written && !drawn) {
+    noteState = 'empty'; updateNoteStatus();
+    if(mode==='draw') $('drawing-color').focus();else journalNote.focus();
     return;
   }
   const day = new Intl.DateTimeFormat(language === 'en' ? 'en-CA' : language, {dateStyle: 'long'}).format(new Date());
-  const note = [localized(["生命进程手札", "生命進程手札", "Life Progress Journal"]), day, '', localized(prompts[promptId]), '', journalNote.value].join('\n');
-  const url = URL.createObjectURL(new Blob(['\uFEFF', note], {type: 'text/plain;charset=utf-8'}));
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = localized(["我的生命反思.txt", "我的生命反思.txt", "Life-Progress-Reflection.txt"]);
-  document.body.append(link);
-  link.click();
-  link.remove();
-  window.setTimeout(() => URL.revokeObjectURL(url), 2000);
-  noteState = 'ready';
-  updateNoteStatus();
+  const title=localized(["生命进程手札", "生命進程手札", "Life Progress Journal"]);
+  const question=localized(prompts[promptId]);
+  const name=localized(["我的生命反思", "我的生命反思", "Life-Progress-Reflection"]);
+  if(!drawn){
+    const note=[title,day,'',question,'',journalNote.value].join('\n');
+    downloadFile(new Blob(['\uFEFF',note],{type:'text/plain;charset=utf-8'}),name+'.txt');
+    noteState='ready';updateNoteStatus(); return;
+  }
+  const sheet=document.createElement('canvas'); sheet.width=1200;
+  const ctx=sheet.getContext('2d');
+  const serif=getComputedStyle(document.documentElement).getPropertyValue('--serif').trim() || 'serif';
+  const font=(size)=>size+'px '+serif;
+  ctx.font=font(34); const questionLines=wrapCanvasText(ctx,question,1080);
+  ctx.font=font(28); const noteLines=written?wrapCanvasText(ctx,journalNote.value,1080):[];
+  const height=180+questionLines.length*48+noteLines.length*42+(noteLines.length?36:0)+paper.height*0.9+104;
+  if(height>30000){ noteState='error';updateNoteStatus();return; }
+  sheet.height=Math.ceil(height);
+  ctx.fillStyle='#fbfaf4';ctx.fillRect(0,0,sheet.width,sheet.height);
+  ctx.fillStyle='#304b3a';ctx.font=font(42);ctx.fillText(title,60,76);
+  ctx.fillStyle='#667063';ctx.font=font(25);ctx.fillText(day,60,122);
+  ctx.fillStyle='#263b2e';ctx.font=font(34);let y=182;
+  questionLines.forEach(line=>{ctx.fillText(line,60,y);y+=48;});
+  if(noteLines.length){y+=18;ctx.font=font(28);noteLines.forEach(line=>{ctx.fillText(line,60,y);y+=42;});y+=18;}
+  y+=12;ctx.fillStyle='#fffef8';ctx.fillRect(60,y,1080,648);
+  ctx.drawImage(paper,60,y,1080,648);ctx.strokeStyle='#c4ccba';ctx.lineWidth=2;ctx.strokeRect(60,y,1080,648);
+  sheet.toBlob(blob=>{
+    if(blob){downloadFile(blob,name+'.png');noteState='image';}else noteState='error';
+    updateNoteStatus();
+  },'image/png');
 });
 
 function setLanguage(next) {

@@ -526,27 +526,27 @@ html[lang="en"] .core-en { display: none; }
 
 /* Three opening questions, including script-free previews. */
 #hero:not([data-rotation-ready]) .slide-tools {display:none}
-@keyframes fallbackFirst {0%,100% {visibility:visible} 25% {visibility:hidden}}
-@keyframes fallbackSecond {0%,50%,100% {visibility:hidden} 25% {visibility:visible}}
-@keyframes fallbackThird {0%,100% {visibility:hidden} 50% {visibility:visible}}
-@keyframes fallbackSharedDeck {0%,100% {visibility:visible} 50% {visibility:hidden}}
+@keyframes fallbackFirst {0%,100% {visibility:visible} 28% {visibility:hidden}}
+@keyframes fallbackSecond {0%,60%,100% {visibility:hidden} 28% {visibility:visible}}
+@keyframes fallbackThird {0%,100% {visibility:hidden} 60% {visibility:visible}}
 #hero:not([data-rotation-ready]) :is(#title-first,#title-em,#hero-gloss) {
-  position:relative; animation:fallbackFirst 20s steps(1,end) infinite;
+  position:relative; animation:fallbackFirst 25s steps(1,end) infinite;
 }
-#hero:not([data-rotation-ready]) :is(#title-first,#title-em,#hero-gloss)::before,
+#hero:not([data-rotation-ready]) :is(#title-first,#title-em,#hero-gloss,#hero-deck)::before,
 #hero:not([data-rotation-ready]) :is(#title-first,#title-em,#hero-gloss,#hero-deck)::after {
   position:absolute; left:0; top:0; white-space:nowrap; visibility:hidden;
 }
-#hero:not([data-rotation-ready]) :is(#title-first,#title-em,#hero-gloss)::before {animation:fallbackSecond 20s steps(1,end) infinite}
-#hero:not([data-rotation-ready]) :is(#title-first,#title-em,#hero-gloss,#hero-deck)::after {animation:fallbackThird 20s steps(1,end) infinite}
+#hero:not([data-rotation-ready]) :is(#title-first,#title-em,#hero-gloss,#hero-deck)::before {animation:fallbackSecond 25s steps(1,end) infinite}
+#hero:not([data-rotation-ready]) :is(#title-first,#title-em,#hero-gloss,#hero-deck)::after {animation:fallbackThird 25s steps(1,end) infinite}
 #hero:not([data-rotation-ready]) #title-first::before {content:"现在的生活，"}
 #hero:not([data-rotation-ready]) #title-em::before {content:"是你想要的吗？"}
 #hero:not([data-rotation-ready]) #hero-gloss::before {content:"Is your life today the life you want?"}
 #hero:not([data-rotation-ready]) #title-first::after {content:"你渴望"}
 #hero:not([data-rotation-ready]) #title-em::after {content:"改变吗？"}
 #hero:not([data-rotation-ready]) #hero-gloss::after {content:"Do you long for change?"}
-#hero:not([data-rotation-ready]) #hero-deck {position:relative;min-height:4.8em;animation:fallbackSharedDeck 20s steps(1,end) infinite}
-#hero:not([data-rotation-ready]) #hero-deck::after {content:"改变需要时间，也需要陪伴。\A 如果你希望有人陪你走一段路，\A 欢迎加入我们的小家。";white-space:pre-line;width:100%}
+#hero:not([data-rotation-ready]) #hero-deck {position:relative;min-height:4.8em}
+#hero:not([data-rotation-ready]) #hero-deck::before {content:"也许，人生还有其他可能。";white-space:pre-line;width:100%}
+#hero:not([data-rotation-ready]) #hero-deck::after {content:"改变需要时间，也需要陪伴。\A 如果你愿意和我们一起探索，\A 欢迎加入我们的小家。";white-space:pre-line;width:100%}
 @media(prefers-reduced-motion:reduce) {
   #hero:not([data-rotation-ready]) :is(#title-first,#title-em,#hero-gloss,#hero-deck) {animation:none}
   #hero:not([data-rotation-ready]) :is(#title-first,#title-em,#hero-gloss,#hero-deck)::before,
@@ -660,6 +660,7 @@ html:lang(en) .hero[data-slide="ridge"] .hero-title {font-size:clamp(48px,6.15vw
 @media(max-width:374px){.slide-index{display:none}}
 @media(prefers-reduced-motion:reduce){.hero[data-slide="ridge"] :is(.hero-title > span + span,.hero-gloss){transition:none!important}}
 
+#hero[data-rotation-ready] .hero-deck {min-height:1.7em}
 .hero[data-slide="ridge"] :is(#title-first,.hero-deck) {opacity:1;transition:opacity .42s ease-out}
 .hero[data-slide="ridge"].changing-copy #title-first,
 .hero[data-slide="ridge"].changing-deck .hero-deck {opacity:0;transition-duration:.28s;transition-timing-function:ease-in}
@@ -860,7 +861,7 @@ html[lang="en"] label.journal-question { font-weight: 700 !important; }
 <div class="hero-content" id="hero-copy">
 <p class="eyebrow hero-kicker" id="hero-kicker">生命进程中心</p>
 <h1 class="hero-title"><span id="title-first">你满意</span><span><span id="title-prefix"></span><span id="title-em">现在的自己吗？</span></span></h1>
-<p class="hero-gloss zh-only" id="hero-gloss" lang="en">Are you satisfied with who you are today?</p><p class="hero-deck" id="hero-deck">人生的路，不必一个人走。</p>
+<p class="hero-gloss zh-only" id="hero-gloss" lang="en">Are you satisfied with who you are today?</p><p class="hero-deck" id="hero-deck"></p>
 <div class="hero-actions">
 <a class="pill hero-primary" href="#life-at-lpc" id="hero-primary"><span id="primary-text">走进小家时光</span><i aria-hidden="true" class="arrow"></i></a>
 <a class="hero-secondary" href="#life-questions" id="hero-secondary"><span id="secondary-text">选一道生命提问</span><i aria-hidden="true" class="arrow ne"></i></a>
@@ -1946,9 +1947,9 @@ const slides = [
       "with who you are today?"
     ],
     "deck": [
-      "人生的路，不必一个人走。",
-      "人生的路，不必一個人走。",
-      "You don’t have to walk through life alone."
+      "",
+      "",
+      ""
     ],
     "primary": [
       "走进小家时光",
@@ -1987,9 +1988,9 @@ const slides = [
       "the life you want?"
     ],
     "deck": [
-      "人生的路，不必一个人走。",
-      "人生的路，不必一個人走。",
-      "You don’t have to walk through life alone."
+      "也许，人生还有其他可能。",
+      "也許，人生還有其他可能。",
+      "Perhaps life holds other possibilities."
     ],
     "primary": [
       "走进小家时光",
@@ -2028,9 +2029,9 @@ const slides = [
       "change?"
     ],
     "deck": [
-      "改变需要时间，也需要陪伴。\n如果你希望有人陪你走一段路，\n欢迎加入我们的小家。",
-      "改變需要時間，也需要陪伴。\n如果你希望有人陪你走一段路，\n歡迎加入我們的小家。",
-      "Change takes time and support.\nIf you would like someone to walk alongside you,\nyou’re welcome to join our Life Café."
+      "改变需要时间，也需要陪伴。\n如果你愿意和我们一起探索，\n欢迎加入我们的小家。",
+      "改變需要時間，也需要陪伴。\n如果你願意和我們一起探索，\n歡迎加入我們的小家。",
+      "Change takes time and support.\nIf you’d like to explore with us,\nyou’re welcome to join our Life Café."
     ],
     "primary": [
       "报名参加小家时光",
@@ -2114,7 +2115,7 @@ window.matchMedia('(max-width: 930px)').addEventListener('change', () => setMenu
 const hero = $('hero');
 const questionToggle = $('question-toggle');
 const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-const questionIntervals = [5000, 5000, 10000];
+const questionIntervals = [7000, 8000, 10000];
 const fadeOutTime = 280;
 let paused = false;
 let changeTimer, fadeTimer;
